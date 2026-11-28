@@ -1,6 +1,6 @@
 import sys
 import logging
-from logger import logging
+from src.logger import logging
 '''
 EXCEPTION FILE DO :::::
 Handle errors
