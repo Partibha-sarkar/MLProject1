@@ -7,6 +7,7 @@ import pandas as pd
 from src.exception import CustomException
 from src.logger import logging
 from sklearn.metrics import r2_score , mean_squared_error
+from sklearn.model_selection import GridSearchCV
 import dill
 
 def save_object(file_path , obj):
@@ -21,30 +22,35 @@ def save_object(file_path , obj):
     except Exception as e:
         raise CustomException(e , sys)
 
-def evaluate_model(x_train , y_train , x_test  , y_test , models):
-
+def evaluate_model(x_train, y_train, x_test, y_test, models, params):
     try:
         report = {}
 
-        model = list(models.values())
-        logging.info("Model Training has started")
         for model_name, model in models.items():
-        
-            model.fit(x_train, y_train)
+            logging.info("Model training has started")
 
-            y_train_pred = model.predict(x_train)
+            model_params = params.get(model_name, {})
+            if model_params:
+                grid_search = GridSearchCV(
+                    estimator=model,
+                    param_grid=model_params,
+                    cv=3,
+                    verbose=0,
+                    refit=True,
+                )
+                grid_search.fit(x_train, y_train)
+                model = grid_search.best_estimator_
+            else:
+                model.fit(x_train, y_train)
+
+            models[model_name] = model
+
             y_test_pred = model.predict(x_test)
+            report[model_name] = r2_score(y_test, y_test_pred)
 
-            logging.info("Evaluation also done")
-            train_model_score = r2_score(y_train, y_train_pred)
-            test_model_score = r2_score(y_test, y_test_pred)
-
-            report[model_name] = test_model_score
-      
         return report
-            
 
     except Exception as e:
-        raise CustomException(e , sys)
+        raise CustomException(e, sys)
         
 

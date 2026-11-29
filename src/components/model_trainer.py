@@ -47,10 +47,66 @@ class ModelTrainer:
                       "Linear Regressor" : LinearRegression() ,
                       "K-Neighbors" : KNeighborsRegressor() ,
                       "XGBRegressor" : XGBRegressor() , 
-                      "CatBoost" : CatBoostRegressor() , 
+                      "CatBoost" : CatBoostRegressor(verbose = False) , 
                       "AdaBoost Classifier" : AdaBoostRegressor()}
 
-            model_report : dict = evaluate_model(x_train= x_train , y_train = y_train , x_test =x_test , y_test = y_test , models= models) 
+            params = {
+
+            "Decision Tree": {
+                "criterion": ["squared_error", "friedman_mse", "absolute_error"],
+                #"max_depth": [None, 2 , 5 , 8, 10 , 15],
+                #"min_samples_split": [2, 5, 10, 15],
+                #"min_samples_leaf": [1, 2, 4, 6],
+                "max_features": [None, "sqrt", "log2"]
+            },
+
+            "Random Forest": {
+                "n_estimators": [5 , 10 , 15 , 20],
+                "max_depth": [None, 5, 10, 15, 20],
+                #"min_samples_split": [2, 5, 10],
+                #"min_samples_leaf": [1, 2, 4],
+                "max_features": [1.0, "sqrt", "log2"]
+            },
+
+            "Gradient Boosting": {
+                #"n_estimators": [100, 200, 300],
+                "learning_rate": [0.01, 0.05, 0.1, 0.2],
+                #"max_depth": [3, 5, 7],
+                #"min_samples_split": [2, 5, 10],
+                #"min_samples_leaf": [1, 2, 4],
+                "subsample": [0.7, 0.8, 0.9, 1.0]
+            },
+
+            "Linear Regressor": {},
+
+            "K-Neighbors": {
+                "n_neighbors": [3, 5, 7, 9, 11, 20],
+                "weights": ["uniform", "distance"],
+                #"algorithm": ["auto", "ball_tree", "kd_tree", "brute"],
+                #"p": [1, 2],
+                #"leaf_size": [10, 20, 30, 40, 50]
+            },
+
+            "XGBRegressor": {
+                "n_estimators": [8 , 6 , 32 , 64 , 128 , 256],
+                "learning_rate": [0.01, 0.05, 0.1, 0.2],
+                #"max_depth": [3, 5, 7, 9],
+                #"min_child_weight": [1, 3, 5, 7],
+            },
+
+            "CatBoost": {
+                "iterations": [100, 200, 300, 500],
+                "learning_rate": [0.01, 0.03, 0.05, 0.1],
+                "depth": [4, 6, 8, 10],
+            },
+
+            "AdaBoost Classifier": {
+                "n_estimators": [50, 100, 150],
+                "learning_rate": [0.01, 0.05, 0.1, 0.5,],
+                "loss": ["linear", "square"]
+            }
+            }
+            model_report : dict = evaluate_model(x_train= x_train , y_train = y_train , x_test =x_test , y_test = y_test , models= models , params= params) 
 
             # To get best model score from Dict
             best_model_score = max(sorted(model_report.values()))
