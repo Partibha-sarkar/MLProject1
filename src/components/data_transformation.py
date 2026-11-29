@@ -56,7 +56,7 @@ class DataTransformation:
             train_df = pd.read_csv(train_path)
             test_df = pd.read_csv(test_path)
 
-            logging.info("Reading of train&test data completed")
+            logging.info("Reading of train & test data completed")
 
             logging.info("Obtaining pre-processing object")
 
