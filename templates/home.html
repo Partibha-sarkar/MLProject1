@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Performance Prediction</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 650px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #444;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            background: #fff;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .error {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .footer {
+            text-align: center;
+            color: #999;
+            margin-top: 25px;
+            font-size: 13px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎓 Student Performance Predictor</h1>
+
+        <p class="subtitle">
+            Enter student information to predict Mathematics performance.
+        </p>
+
+        <form action="/predictdata" method="POST">
+
+            <!-- Gender -->
+            <div class="form-group">
+                <label>Gender</label>
+
+                <select name="Gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+
+            <!-- Race Ethnicity -->
+            <div class="form-group">
+                <label>Race_Ethnicity</label>
+
+                <select name="Race_Ethnicity" required>
+                    <option value="">Select Group</option>
+                    <option value="group A">Group A</option>
+                    <option value="group B">Group B</option>
+                    <option value="group C">Group C</option>
+                    <option value="group D">Group D</option>
+                    <option value="group E">Group E</option>
+                </select>
+            </div>
+
+            <!-- Parents Education -->
+            <div class="form-group">
+                <label>ParentsEducation</label>
+
+                <select name="ParentsEducation" required>
+                    <option value="">Select Education</option>
+                    <option value="some high school">Some High School</option>
+                    <option value="high school">High School</option>
+                    <option value="some college">Some College</option>
+                    <option value="associate's degree">Associate's Degree</option>
+                    <option value="bachelor's degree">Bachelor's Degree</option>
+                    <option value="master's degree">Master's Degree</option>
+                </select>
+            </div>
+
+            <!-- Lunch -->
+            <div class="form-group">
+                <label>Lunch</label>
+
+                <select name="Lunch" required>
+                    <option value="">Select Lunch Type</option>
+                    <option value="standard">Standard</option>
+                    <option value="free/reduced">Free / Reduced</option>
+                </select>
+            </div>
+
+            <!-- Test Preparation -->
+            <div class="form-group">
+                <label>Test Preparation Course</label>
+
+                <select name="TestPrepCourse" required>
+                    <option value="">Select Course Status</option>
+                    <option value="completed">Completed</option>
+                    <option value="none">None</option>
+                </select>
+            </div>
+
+            <!-- Reading Score -->
+            <div class="form-group">
+                <label>Reading Score (0-100)</label>
+
+                <input
+                    type="number"
+                    name="ReadingScore"
+                    min="0"
+                    max="100"
+                    step="1"
+                    placeholder="Enter Reading Score"
+                    required
+                >
+            </div>
+
+            <!-- Writing Score -->
+            <div class="form-group">
+                <label>Writing Score (0-100)</label>
+
+                <input
+                    type="number"
+                    name="WritingScore"
+                    min="0"
+                    max="100"
+                    step="1"
+                    placeholder="Enter Writing Score"
+                    required
+                >
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit">
+                Predict Math Score
+            </button>
+
+        </form>
+
+        <!-- Prediction Result -->
+        {% if prediction is not none %}
+
+            <div class="result {% if error %}error{% endif %}">
+                {{ results }}
+            </div>
+
+        {% endif %}
+
+        <div class="footer">
+            Student Performance Prediction | Machine Learning Project
+        </div>
+
+    </div>
+
+</body>
+</html>
