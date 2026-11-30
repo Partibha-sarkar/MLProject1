@@ -49,5 +49,6 @@ def predict_datapoint():
         return CustomException(e , sys)
 
 if  __name__ =="__main__":
+    
     print("Starting Flask Application...")
-    app.run(host= "127.0.0.1" ,port = 5000 ,  debug = True , use_reloader = False)
+    app.run(host= "127.0.0.1" ,port = 5000 ,  debug = True , use_reloader = False)  #http://127.0.0.1:5000/predictdata
